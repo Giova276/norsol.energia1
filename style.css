@@ -1,0 +1,173 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --color-principal: #ffb800;
+    --color-principal-hover: #e5a500;
+    --color-fondo: #f8fafc;
+    --color-card: #ffffff;
+    --color-texto: #0f172a;
+    --color-secundario: #64748b;
+    --color-borde: #e2e8f0;
+    --verde: #10b981;
+    --rojo: #ef4444;
+    --azul: #3b82f6;
+    --sombra: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+* {
+    margin: 0; padding: 0; box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background: var(--color-fondo);
+    color: var(--color-texto);
+    padding-bottom: 90px; /* Espacio para la barra inferior */
+}
+
+/* APP HEADER */
+.app-header {
+    background: #0f172a;
+    color: white;
+    padding: 20px 16px;
+    border-bottom-left-radius: 24px;
+    border-bottom-right-radius: 24px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+.app-header h1 { font-size: 24px; font-weight: 700; }
+.app-header p { color: var(--color-principal); font-size: 13px; margin-bottom: 15px;}
+
+.search-box input {
+    width: 100%; padding: 12px 16px;
+    border: none; border-radius: 12px;
+    font-size: 14px; outline: none;
+}
+
+/* HORIZONTAL CHIPS */
+.categories-chips {
+    display: flex; gap: 8px;
+    overflow-x: auto; padding: 15px 16px;
+    scrollbar-width: none;
+}
+.categories-chips::-webkit-scrollbar { display: none; }
+
+.chip {
+    background: white; border: 1px solid var(--color-borde);
+    padding: 8px 16px; border-radius: 20px;
+    font-size: 13px; font-weight: 500; color: var(--color-secundario);
+    white-space: nowrap; transition: 0.2s;
+    cursor: pointer;
+}
+.chip.active {
+    background: var(--color-texto); color: white;
+    border-color: var(--color-texto);
+}
+
+/* SECCIÓN FINANCIERA */
+.app-container { padding: 0 16px; }
+
+.finance-card {
+    background: linear-gradient(135deg, #1e293b, #0f172a);
+    color: white; padding: 20px; border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.15);
+    margin-bottom: 25px;
+}
+.finance-item span { color: var(--color-principal); font-size: 12px; text-transform: uppercase; font-weight: 600;}
+.finance-item h2 { font-size: 32px; margin-bottom: 15px; font-weight: 700;}
+.finance-stats { display: flex; justify-content: space-between; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 12px;}
+.finance-stats small { color: var(--color-secundario); font-size: 11px;}
+.finance-stats p { font-size: 16px; font-weight: 600;}
+
+/* GRID MÓVIL (1 tarjeta por fila o 2 compactas) */
+.grid {
+    display: grid; grid-template-columns: 1fr; gap: 16px;
+}
+
+@media(min-width: 480px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+.card {
+    background: white; border-radius: 16px; overflow: hidden;
+    box-shadow: var(--sombra); border: 1px solid var(--color-borde);
+    display: flex; flex-direction: column;
+}
+.card img { width: 100%; height: 160px; object-fit: cover; }
+.card-body { padding: 16px; display: flex; flex-direction: column; flex-grow: 1;}
+.categoria {
+    font-size: 11px; background: #f1f5f9; color: #475569;
+    padding: 3px 8px; border-radius: 6px; align-self: flex-start;
+    margin-bottom: 8px; font-weight: 600;
+}
+.card-body h2 { font-size: 16px; font-weight: 600; margin-bottom: 6px; flex-grow: 1;}
+.precio { color: var(--verde); font-size: 20px; font-weight: 700; margin-bottom: 12px;}
+
+/* CONTROLES INTERNOS DE STOCK */
+.stock-control {
+    display: flex; align-items: center; justify-content: space-between;
+    background: #f8fafc; border: 1px solid var(--color-borde);
+    border-radius: 10px; padding: 4px; margin-bottom: 12px;
+}
+.stock-control button {
+    background: white; width: 32px; height: 32px; border-radius: 8px;
+    font-size: 18px; font-weight: bold; border: 1px solid var(--color-borde);
+    display: flex; align-items: center; justify-content: center;
+}
+.stock-control span { font-size: 13px; color: var(--color-secundario); }
+
+.botones-acciones { display: flex; gap: 8px; }
+.botones-acciones button { padding: 10px; border-radius: 10px; font-size: 13px; border: none; cursor: pointer;}
+.btn-editar { background: #e0f2fe; color: #0369a1; width: 100%; font-weight: 600;}
+.btn-eliminar { background: #fee2e2; color: #b91c1c; padding: 10px 14px !important;}
+
+/* FLOATING BUTTON */
+#btnAgregar {
+    position: fixed; bottom: 85px; right: 20px;
+    width: 56px; height: 56px; border-radius: 50%;
+    background: var(--color-principal); color: #0f172a;
+    font-size: 22px; border: none; box-shadow: 0 4px 15px rgba(255,184,0,0.4);
+    display: flex; align-items: center; justify-content: center; z-index: 10;
+}
+
+/* BOTTOM NAVIGATION BAR */
+.bottom-nav {
+    position: fixed; bottom: 0; left: 0; width: 100%;
+    background: white; height: 65px; border-top: 1px solid var(--color-borde);
+    display: flex; justify-content: space-around; align-items: center; z-index: 100;
+}
+.nav-item {
+    display: flex; flex-direction: column; align-items: center;
+    color: var(--color-secundario); font-size: 11px; font-weight: 500; cursor: pointer;
+}
+.nav-item i { font-size: 20px; margin-bottom: 2px; }
+.nav-item.active { color: #0f172a; font-weight: 600; }
+
+/* MODAL FORMULARIO */
+.modal {
+    position: fixed; top:0; left:0; width:100%; height:100%;
+    background: rgba(0,0,0,0.5); display:none;
+    justify-content: center; align-items: flex-end; z-index: 200;
+}
+.modal-content {
+    background: white; width: 100%; max-width: 500px;
+    border-top-left-radius: 24px; border-top-right-radius: 24px;
+    padding: 24px; position: relative; animation: slideUp 0.3s ease-out;
+    max-height: 90vh; overflow-y: auto;
+}
+@keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+
+.close-modal { position: absolute; top: 15px; right: 20px; font-size: 28px; color: var(--color-secundario); cursor: pointer;}
+
+.form-group { margin-bottom: 14px; display: flex; flex-direction: column; gap: 6px;}
+.form-group label { font-size: 12px; font-weight: 600; color: #475569; }
+.form-group input, .form-group select, .form-group textarea {
+    padding: 10px; border: 1px solid var(--color-borde); border-radius: 10px; font-size: 14px; outline: none;
+}
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.btn-guardar {
+    width: 100%; padding: 14px; background: #0f172a; color: white;
+    border: none; border-radius: 12px; font-weight: 600; font-size: 15px; margin-top: 10px;
+}
+.empty-state { text-align: center; padding: 40px; color: var(--color-secundario); width: 100%;}
+.empty-state i { font-size: 40px; margin-bottom: 10px;}

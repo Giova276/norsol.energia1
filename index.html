@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solar Stock - PYME</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- APP HEADER -->
+    <header class="app-header">
+        <div>
+            <h1>SolarStock</h1>
+            <p>Gestión de Inventario</p>
+        </div>
+        <div class="search-box">
+            <input type="text" id="buscador" placeholder="🔍 Buscar producto...">
+        </div>
+    </header>
+
+    <!-- FILTROS DE LÍNEAS / TEMPORADAS (Carrusel Horizontal) -->
+<!-- CATEGORÍAS -->
+        <div class="categories-chips" id="contenedorCategorias">
+            <button class="chip active" data-cat="Todos">📦 Todos</button>
+
+            <button class="chip" data-cat="Productos Destacados">🔥 Destacados</button>
+            <button class="chip" data-cat="Novedades">🆕 Novedades</button>
+
+            <button class="chip" data-cat="Audio">🎧 Audio</button>
+            <button class="chip" data-cat="Accesorios para Celulares">📱 Celulares</button>
+            <button class="chip" data-cat="Computación">💻 Computación</button>
+            <button class="chip" data-cat="Iluminación">💡 Iluminación</button>
+            <button class="chip" data-cat="Energía y Carga">🔋 Energía</button>
+            <button class="chip" data-cat="Hogar">🏡 Hogar</button>
+            <button class="chip" data-cat="Accesorios para Auto">🚗 Auto</button>
+            <button class="chip" data-cat="Herramientas">🛠 Herramientas</button>
+        </div>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="app-container">
+
+        <!-- RESUMEN FINANCIERO AUTOMÁTICO -->
+        <section class="finance-card">
+            <div class="finance-item">
+                <span>Inversión Total</span>
+                <h2 id="valorInventario">$0</h2>
+            </div>
+            <div class="finance-stats">
+                <div>
+                    <small>Productos</small>
+                    <p id="totalProductos">0</p>
+                </div>
+                <div>
+                    <small>Stock Físico</small>
+                    <p id="stockTotal">0</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- GRID DE PRODUCTOS -->
+        <section class="grid" id="contenedorProductos">
+            <!-- Cargados dinámicamente -->
+        </section>
+    </main>
+
+    <!-- FORMULARIO MODAL (AGREGAR / EDITAR) -->
+    <div class="modal" id="modalFormulario">
+        <div class="modal-content">
+            <span class="close-modal" onclick="cerrarModalFormulario()">&times;</span>
+            <h2 id="formTitulo">Agregar Producto</h2>
+            <form id="formProducto">
+                <input type="hidden" id="prodId">
+                
+                <div class="form-group">
+                    <label>Nombre del Producto</label>
+                    <input type="text" id="prodNombre" required placeholder="Ej: Panel Solar 550W">
+                </div>
+
+                <div class="form-group">
+                    <label>Categoría del Producto</label>
+
+                    <select id="prodCategoria" required>
+                        
+                        <option value="Productos Destacados">🔥 Productos Destacados</option>
+                        <option value="Novedades">🆕 Novedades</option>
+
+                        <optgroup label="🎧 Audio">
+                            <option value="Audífonos con cable">Audífonos con cable</option>
+                            <option value="Audífonos Bluetooth">Audífonos Bluetooth</option>
+                            <option value="Parlantes Bluetooth">Parlantes Bluetooth</option>
+                        </optgroup>
+
+                        <optgroup label="📱 Accesorios para Celulares">
+                            <option value="Cargadores">Cargadores</option>
+                            <option value="Cables USB">Cables USB</option>
+                            <option value="Soportes para celular">Soportes para celular</option>
+                            <option value="Popsockets">Popsockets</option>
+                            <option value="Smartwatch">Smartwatch</option>
+                        </optgroup>
+
+                        <optgroup label="💻 Computación">
+                            <option value="Mouse">Mouse</option>
+                            <option value="Teclados">Teclados</option>
+                            <option value="Adaptadores USB">Adaptadores USB</option>
+                            <option value="Accesorios para notebook">Accesorios para notebook</option>
+                        </optgroup>
+
+                        <optgroup label="💡 Iluminación">
+                            <option value="Luces LED">Luces LED</option>
+                            <option value="Lámparas LED">Lámparas LED</option>
+                            <option value="Aros de luz">Aros de luz (Ring Light)</option>
+                            <option value="Luces decorativas">Luces decorativas</option>
+                            <option value="Focos recargables">Focos recargables</option>
+                        </optgroup>
+
+                        <optgroup label="🔋 Energía y Carga">
+                            <option value="Power Bank">Power Bank</option>
+                            <option value="Cargadores rápidos">Cargadores rápidos</option>
+                            <option value="Cables de carga">Cables de carga</option>
+                            <option value="Paneles solares pequeños">Paneles solares pequeños</option>
+                            <option value="Linternas recargables">Linternas recargables</option>
+                        </optgroup>
+
+                        <optgroup label="🏡 Hogar">
+                            <option value="Luces de emergencia">Luces de emergencia</option>
+                            <option value="Iluminación solar">Iluminación solar</option>
+                            <option value="Accesorios para casa">Accesorios para casa</option>
+                        </optgroup>
+
+                        <optgroup label="🚗 Accesorios para Auto">
+                            <option value="Cargadores para auto">Cargadores para auto</option>
+                            <option value="Soportes para celular de auto">Soportes para celular de auto</option>
+                            <option value="Otros accesorios automotrices">Otros accesorios automotrices</option>
+                        </optgroup>
+
+                        <optgroup label="🛠 Herramientas">
+                            <option value="Cúter">Cúter</option>
+                            <option value="Destornilladores">Destornilladores</option>
+                            <option value="Cuchillos">Cuchillos</option>
+                            <option value="Otros accesorios">Otros accesorios</option>
+                        </optgroup>
+
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Precio Costo ($)</label>
+                        <input type="number" id="prodPrecio" required min="0" placeholder="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Stock Inicial</label>
+                        <input type="number" id="prodStock" required min="0" placeholder="0">
+                    </div>
+                </div>
+
+                <div class="form-group">  
+                    <label>Imagen del Producto</label>
+                    <input type="file" id="prodImagenFile" accept="image/*">
+                    
+                    <input type="hidden" id="prodImagenBase64">
+                    <div id="previewContenedor" style="margin-top: 10px; display: none; text-align: center;">
+                        <img id="previewImagen" src="" style="width: 80px; height: 80px; object-fit: cover; border-radius: 8px; border: 1px solid var(--color-borde);">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Descripción</label>
+                    <textarea id="prodDescripcion" rows="3" placeholder="Detalles del producto..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-guardar" id="btnGuardarForm">Guardar Producto</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- BOTÓN FLOTANTE MÓVIL -->
+    <button id="btnAgregar" onclick="abrirModalAgregar()">
+        <i class="fa-solid fa-plus"></i>
+    </button>
+
+    <!-- NAVIGATION BAR INFERIOR (Estilo Móvil) -->
+    <nav class="bottom-nav">
+        <div class="nav-item active"><i class="fa-solid fa-box"></i><span>Stock</span></div>
+        <div class="nav-item" onclick="alert('Reportes Financieros próximamente')"><i class="fa-solid fa-chart-line"></i><span>Reportes</span></div>
+        <div class="nav-item" onclick="alert('Ajustes de la App')"><i class="fa-solid fa-gear"></i><span>Ajustes</span></div>
+    </nav>
+
+    <script src="app.js"></script>
+</body>
+</html>
